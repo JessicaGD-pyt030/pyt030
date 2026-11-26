@@ -1,0 +1,27 @@
+interval_seconds: 5
+database:
+  path: data/syswatch.db
+  retention_days: 7
+logging:
+  file: app.log
+  max_bytes: 1000000
+  backups: 3
+  level: INFO
+# Noms ou regex (re.search, insensible à la casse) des processus à surveiller
+processes: ["python", "grafana", "nginx", "postgres"]
+top_n: 5
+thresholds:
+  disk_pct: 85
+  ssl_days: 15
+  leak_samples: 10      # relevés consécutifs en hausse stricte
+  cooldown_seconds: 300 # délai avant de re-journaliser le même incident
+sla_window_hours: 24
+http_timeout_seconds: 3
+services:
+  - name: api
+    url: "http://localhost:8000/health"
+    expected_status: 200
+    json_key: status
+  - name: example-https
+    url: "https://example.com"
+    expected_status: 200

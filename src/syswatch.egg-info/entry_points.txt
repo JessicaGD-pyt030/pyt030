@@ -1,0 +1,2 @@
+[console_scripts]
+syswatch = syswatch.main:main

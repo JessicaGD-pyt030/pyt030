@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: SysWatch
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

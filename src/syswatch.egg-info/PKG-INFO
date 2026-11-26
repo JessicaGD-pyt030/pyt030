@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: syswatch
+Version: 1.0.0
+Summary: SysWatch-API : agent de supervision système, processus et santé applicative
+Requires-Python: >=3.10
+Requires-Dist: psutil>=5.9
+Requires-Dist: httpx>=0.27
+Requires-Dist: PyYAML>=6.0
